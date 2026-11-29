@@ -1,0 +1,20 @@
+BASE ROM
+========
+File: Tales of the World - Narikiri Dungeon 2 (Japan).gba
+Path: roms/base/
+Size: 8388608 bytes
+Code: AGB-AN9J-JPN
+SHA1: 2FEB4CFF9485C68758C1FAC847C6EB907E747A01
+MD5:  1933352FDCC12B8BDB603EE7ED8F9027
+CRC32: 231B9FCA
+
+VERIFIED 2026-11-29: SHA1 matches the recommended clean Japanese ROM.
+
+ENGINE NOTE
+===========
+The Arabic build uses the clean Japanese ROM as its only source. The English
+patch (Kajitani-Eizan v2.30) was applied to a WORKING COPY solely as a
+reference implementation of the VWF text engine (font + width tables + draw
+routines). No English text is used as the basis of the Arabic translation;
+the Arabic strings were produced independently from the English source text
+extracted from that working copy, then transliterated/reshaped into Arabic.

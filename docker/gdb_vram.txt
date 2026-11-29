@@ -1,0 +1,10 @@
+set architecture arm
+set endian little
+target remote 127.0.0.1:2345
+set pagination off
+info registers pc sp
+dump binary memory /work/vram.bin 0x06000000 0x06018000
+dump binary memory /work/iwram.bin 0x03000000 0x03008000
+detach
+kill
+quit

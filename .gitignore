@@ -1,0 +1,35 @@
+# Strictly exclude ROMs, BIOS, saves, build outputs, and third-party patches/tools
+roms/
+build/
+reference/
+*.gba
+*.gbc
+*.gb
+*.nds
+*.sav
+*.ss*
+*.ips
+*.exe
+*.dll
+*.zip
+*.7z
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Exclude noisy intermediate debug screenshots (keep verified & font previews)
+screenshots/nav_*.png
+screenshots/it_*.png
+screenshots/menu_*.png
+screenshots/deep_*.png
+screenshots/probe_*.png
+screenshots/wipe*.png
+screenshots/01_*.png
+screenshots/02_*.png
+screenshots/03_*.png
+screenshots/verified_dialog_1.png
+screenshots/verified_dialog_2.png
+screenshots/verified_dialog_3.png
+screenshots/verified_dialog_4.png
+screenshots/verified_v2_*.png
