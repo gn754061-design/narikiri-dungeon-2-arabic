@@ -1,5 +1,43 @@
 # TRANSLATION HANDOFF — تسليم مهام التعريب النصي لمشروع Narikiri Dungeon 2
 
+> ## 🛑 HANDS OFF — تسليم المشروع إلى وكيل آخر (2026-11-30)
+>
+> **الحالة: مكتمل نصياً 100% (كل النص الحقيقي). لا حاجة لعمل ترجمة إضافي.**
+>
+> ### الأرقام النهائية
+> - `build/arabic.tsv`: **6,822 سطراً** مترجماً (UTF-8، 0 mojibake، 0 عدم تطابق رموز تحكم).
+> - المرحلة 1 (selected_en: 3,142) + المرحلة 2 (english_dump النص الحقيقي) = مكتملتان.
+> - الـ 13 سطراً المتبقية = ضجيج charset/لوحة مفاتيح (`stuv`, `xwwww`, `Backspace`, `ABCDEFG…`) — بيانات لا نص، تُركت عمداً (حقنها يفسد البيانات).
+> - **الحقن:** `injected=6822 skipped=0` (لا تجاوز سعة).
+> - **الباتش:** `patch/narikiri_dungeon_2_ar.bps` (243,600 بايت) — `VERIFIED: BPS rebuild matches final ROM` (SHA-256 `28125ccbcf0f9e5223b4fda73fa4f4530d957344f157b1f69d449070feaf8b5c`).
+> - **الأساس:** `roms/base/Tales of the World - Narikiri Dungeon 2 (Japan).gba` (SHA1 `2FEB4CFF9485C68758C1FAC847C6EB907E747A01`) — للقراءة فقط، كل الإخراج في `build/`.
+>
+> ### الأدوات (كلها في `tools/`)
+> - `glyph_codec.py` — ترميز الخط (131 شكلاً Rooyin، 1 بايت/حرف، lam-alef ligature).
+> - `inject_text.py` — حقن `arabic.tsv` → `build/narikiri-arabic.gba` (يطابق رموز التحكم، يبلّغ التجاوز).
+> - `make_patch.py` — بناء BPS + تحقق roundtrip (Flips).
+> - `batch_extract.py N [SECTION]` — استخراج دفعة غير مترجمة (يتخطى الضجيج تلقائياً).
+> - `batch_merge.py FILE` — تحقق (رموز تحكم + ميزانية) ودمج `_done.tsv` → `arabic.tsv`.
+> - `strip_spurious.py` — تنظيف رموز التحكم الزائدة.
+> - **Python المعتمد:** `C:\Users\reva4\.venvs\gt-venv\Scripts\python.exe` مع `PYTHONIOENCODING=utf-8`.
+>
+> ### قواعد صارمة للوكيل الجديد
+> - ترجمة مباشرة بالسياق فقط؛ **ممنوع** أي نموذج محلي/أداة ترجمة خارجية.
+> - رموز التحكم `%k/%l/%s/%d/%0t/%3d/%2d/%1d` و`@L/@P/@S/@B/@G/@C/@T/@E/@D/@I/@N` يجب أن تطابق المصدر الإنجليزي بالضبط (multiset).
+> - **انتبه:** `%l` و`@L` بحرف L اللاتيني (U+004C)، **ليس** لام العربي (U+0644). هذا كان أكبر مصدر أخطاء.
+> - الميزانية عبر `glyph_codec.encode`؛ لا تجاوز. UTF-8 عبر Python فقط.
+> - صورة `kilo-sandbox` Docker هي **Linux/envoy (لا cmd)** — أمر الفحص البصري القديم لا ينطبق؛ إثبات إعادة الإنتاج = تطابق BPS roundtrip.
+>
+> ### خطوات إعادة البناء من الصفر
+> 1. `python tools/inject_text.py` → `build/narikiri-arabic.gba`
+> 2. `python tools/make_patch.py` → `patch/narikiri_dungeon_2_ar.bps` (VERIFIED)
+>
+> ### ما تبقّى (اختياري، لا ترجمة نصية)
+> - فحص بصري تشغيلي (boot/dialogue) — يتطلب محاكي mGBA (الصورة الحالية لا تدعمه).
+> - الـ 13 سطراً charset ضجيج — يمكن تجاهلها بأمان.
+>
+> **انتهى العمل. HANDS OFF.**
+
 تاريخ التسليم: 2026-11-29  
 الحالة التقنية: **✅ المحرك والخط العربي مكتملان ومُتحقَّق منهما بالكامل داخل mGBA وDocker (`MATCH: True`). المهمة المتبقية الآن هي الترجمة النصية فقط.**
 

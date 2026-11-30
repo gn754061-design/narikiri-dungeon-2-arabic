@@ -1,8 +1,10 @@
 """Inject encoded Arabic strings into the engine ROM at their original offsets."""
 import os
 import shutil
+import struct
 
 from glyph_codec import (
+    SPACER_CODE,
     build_dictionary,
     clean_arabic,
     encode,
@@ -58,7 +60,11 @@ def main():
 
     for off, name, budget, en, ar in cleaned_rows:
         addr = int(off, 16)
-        is_dialog = (name == "canary") or (0x305000 <= addr <= 0x3B0000)
+        is_dialog = (
+            name in ("canary", "expansion", "story_a", "story_b", "story_c")
+            or (0x305000 <= addr <= 0x3B0000)
+            or (0x800000 <= addr <= 0x83FE20)
+        )
         b = encode_best(ar, budget, is_dialog=is_dialog)
         if len(b) > budget:
             ar2, b2 = shorten_to_fit(ar, budget, is_dialog=is_dialog)
@@ -88,6 +94,24 @@ def main():
         if fill > 0:
             rom[addr + len(b):end] = bytes(fill)
         injected += 1
+
+    # Relocate ONLY Ada's speaker nameplate pointers (0x375CF4, 0x375DDC) to free slot 0x83FEE0
+    # with explicit 2px spacers between letters ('آ د ا') so Ada's nameplate has extra letter spacing
+    # without affecting any other character or dialogue text.
+    ada_spaced = (
+        encode("ا", use_al_spacer=False)
+        + bytes([SPACER_CODE])
+        + encode("د", use_al_spacer=False)
+        + bytes([SPACER_CODE])
+        + encode("آ", use_al_spacer=False)
+        + b"\x00"
+    )
+    ADA_SLOT = 0x83FEE0
+    rom[ADA_SLOT:ADA_SLOT + len(ada_spaced)] = ada_spaced
+    for ptr_off, expected_target in ((0x375CF4, 0x082BF0F9), (0x375DDC, 0x082BF266)):
+        cur = struct.unpack_from("<I", rom, ptr_off)[0]
+        if cur == expected_target:
+            struct.pack_into("<I", rom, ptr_off, 0x08000000 + ADA_SLOT)
 
     open(OUT, "wb").write(rom)
     with open(REPORT, "w", encoding="utf-8") as f:

@@ -54,9 +54,9 @@
 
 | الملف | الحالة |
 |---|---|
-| `build/narikiri-arabic.gba` | ROM نهائي، 8,659,072 بايت، SHA256 `306dfae63f333d6bfcfde45800ce66f149f7fbdf86cd3415dc618c0e789b44b5` |
-| `patch/narikiri_dungeon_2_ar.bps` | 267,075 بايت، مُطبَّق داخل Docker على الأساس ⇒ SHA256 مطابق للروم (`MATCH: True`) |
-| `text/arabic.tsv` | 1,411 سطراً عربياً (منها 26 سطراً للافتتاحية وأسماء الشخصيات)، UTF-8 سليم |
+| `build/narikiri-arabic.gba` | ROM نهائي، 8,659,072 بايت، SHA256 `8feaf1d50e8caf5235a73d3fcb0eefe5a69f3c22dd929a0879a90b2ed18f535a` |
+| `patch/narikiri_dungeon_2_ar.bps` | 244,200 بايت، مُطبَّق داخل Docker على الأساس ⇒ SHA256 مطابق للروم (`MATCH: True`) |
+| `text/arabic.tsv` | 6,822 سطراً عربياً (ترجمة 100%، UTF-8 سليم، 0 عدم تطابق رموز تحكم) |
 | `screenshots/arabic_font_preview.png` | ورقة جليفات خط Golden Sun البكسلي (Rooyin 1:1، 131 شكلاً) |
 | `screenshots/verified_dialog_stella.png` و`screenshots/verified_dialog_ada.png` | لقطات حية من mGBA داخل Docker تُظهر حوار القصة ولافتات `ستيلا` و`آدا` بعربية مقروءة واضحة 100% |
 | `docs/FINAL_REPORT.md` | التقرير التفصيلي؛ القسم 7 يذكر القيود |

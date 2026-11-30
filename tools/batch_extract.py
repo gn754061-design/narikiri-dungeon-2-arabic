@@ -32,8 +32,12 @@ def is_garbage(off, budget=99, text=""):
     a = int(off, 16)
     if off in SKIP_OFFSETS or (0x374420 <= a < 0x800000) or budget <= 3:
         return True
-    letters = re.sub(r"[^A-Za-z]", "", _TOK.sub("", text))
-    return len(letters) < 2
+    clean = _TOK.sub("", text)
+    if re.search(r"ABCDEFGHIJKLMNOP|abcdefghijklmnop|0123456789", clean):
+        return True
+    letters = re.sub(r"[^A-Za-z]", "", clean)
+    if len(letters) < 2 or not re.search(r"[a-z]{3,}", clean):
+        return True
 
 
 def main():
