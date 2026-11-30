@@ -1,4 +1,11 @@
+![Banner](screenshots/repo_banner.png)
+
 # Tales of the World: Narikiri Dungeon 2 — التعريب العربي (GBA)
+
+[![Status](https://img.shields.io/badge/Status-Complete-brightgreen.svg)]()
+[![Platform](https://img.shields.io/badge/Platform-GBA-informational.svg)]()
+[![Language: Arabic](https://img.shields.io/badge/Language-Arabic%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-gold.svg)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 مشروع تعريب عربي للعبة **Tales of the World: Narikiri Dungeon 2** على Game Boy Advance،
 مبني من الروم الياباني النظيف (`AGB-AN9J-JPN`) مع خط **Golden Sun البكسلي (Rooyin 1:1)** بالأشكال العربية الأربعة الكاملة (131 شكلاً) ومحرك VWF مزدوج (حوار `16×16 1bpp` + قوائم `8×8 4bpp`).
